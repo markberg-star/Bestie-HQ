@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f47f2c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bestie HQ">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Bestie HQ</title>
+    <link rel="manifest" href="./manifest.json?v=20260605-006">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="./icons/goldfish.svg">
+    <link rel="stylesheet" href="./styles.css?v=20260605-006">
+  </head>
+  <body>
+    <div class="app" id="app" data-theme="home">
+      <header class="topbar">
+        <button class="icon-button" id="menuButton" type="button" aria-label="Open section menu" title="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+
+        <a class="brand" href="#home" aria-label="Bestie HQ home">
+          <span class="brand-fish" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path class="fish-body" d="M8 32c8-12 25-17 39-7l10-7v28l-10-7C33 49 16 44 8 32Z"></path>
+              <path class="fish-fin" d="M31 35c-5 1-8 4-11 8 0-7 2-12 7-15 2 2 3 4 4 7Z"></path>
+              <circle cx="42" cy="29" r="3"></circle>
+              <path d="M13 31c3 2 7 3 11 3"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>Bestie HQ</strong>
+            <small id="sectionCrumb">Goldfish dossier</small>
+          </span>
+        </a>
+
+        <div class="top-actions">
+          <button class="icon-button" id="backupButton" type="button" aria-label="Back up Bestie HQ data" title="Backup">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 21h14a2 2 0 0 0 2-2v-3"></path>
+              <path d="M3 16v3a2 2 0 0 0 2 2"></path>
+            </svg>
+          </button>
+          <button class="icon-button" id="importButton" type="button" aria-label="Import or restore Bestie HQ data" title="Import">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21V9"></path>
+              <path d="m7 14 5-5 5 5"></path>
+              <path d="M5 3h14a2 2 0 0 1 2 2v3"></path>
+              <path d="M3 8V5a2 2 0 0 1 2-2"></path>
+            </svg>
+          </button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </header>
+
+      <div class="scrim" id="scrim" hidden></div>
+
+      <aside class="drawer" id="drawer" aria-label="Sections" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <strong>Jump to lore</strong>
+            <small>Same HQ, different evidence room.</small>
+          </div>
+          <button class="icon-button" id="closeDrawerButton" type="button" aria-label="Close menu" title="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6 18 18M18 6 6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <nav class="drawer-nav" id="drawerNav"></nav>
+      </aside>
+
+      <main class="main-shell" id="main" tabindex="-1" aria-live="polite"></main>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <section class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+          <h2 id="modalTitle">Confirm</h2>
+          <p id="modalBody"></p>
+          <div class="modal-actions" id="modalActions"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js?v=20260605-006" defer></script>
+  </body>
+</html>
